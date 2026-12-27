@@ -1,6 +1,7 @@
-import fastapi
+from fastapi import FastAPI
+from routes import *
 
-app = fastapi.FastAPI(
+app = FastAPI(
     title="AI Box",
     description="A simple api for RAG systems",
     middleware=[],
@@ -37,3 +38,5 @@ async def docs():
         "redoc": "/docs/api-reference",
         "openapi": "/docs/openapi.json"
     }
+
+app.include_router(drive.router)
