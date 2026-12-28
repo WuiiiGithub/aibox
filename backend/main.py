@@ -1,14 +1,22 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from routes import *
 
 app = FastAPI(
     title="AI Box",
     description="A simple api for RAG systems",
-    middleware=[],
     version="0.1.0",
     docs_url="/docs/gui",
     redoc_url="/docs/api-reference",
     openapi_url = "/docs/openapi.json"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 @app.get(

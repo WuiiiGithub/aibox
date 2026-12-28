@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "AI Box",
+    "slug": "aibox",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#E7ECE7",
+    "splash": {
+      "image": "./assets/logo-nobg.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#E7ECE7"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "icon": "./assets/logo-nobg.png",
+      "adaptiveIcon": {
+        "backgroundColor": "#087BF2",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/logo-nobg.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-font",
+      "expo-image-picker"
+    ]
+  }
+}
