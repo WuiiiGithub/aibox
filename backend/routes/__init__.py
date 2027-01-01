@@ -2,4 +2,7 @@
 These are the routes of backend lol.
 """
 
-from . import drive
+from . import (
+    drive, 
+    models
+)

@@ -48,3 +48,4 @@ async def docs():
     }
 
 app.include_router(drive.router)
+app.include_router(models.router)
