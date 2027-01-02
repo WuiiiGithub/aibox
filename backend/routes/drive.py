@@ -1,7 +1,6 @@
 from fastapi import APIRouter
 from fastapi.responses import RedirectResponse
-from fastapi.exceptions import HTTPException
-from rengine import loaders, exceptions
+from rengine import loaders
 
 router = APIRouter(prefix="/drive")
 
@@ -18,8 +17,5 @@ async def login():
 async def callback(code: str, state: str):
     handler = loaders.DriveHandler(cred_path="./credentials.json")
     tokens = handler.grant_token(code=code, state=state)
-    try:
-        files = handler.load()
-    except exceptions.InvalidCredentialsError as exc:
-        raise HTTPException(status_code=401, detail=str(exc)) from exc
+    files = handler.load()
     return {"tokens": tokens, "files": files}

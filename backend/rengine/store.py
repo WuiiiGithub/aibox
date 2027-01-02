@@ -34,13 +34,16 @@ class QdrantVectorStore:
         limit: int = 5,
         threshold: float = 0.5
     ):
-        results = await self.client.query_points(
-            collection_name=collection_name,
-            query=vector,
-            query_filter=filter,
-            limit=limit,
-            with_payload=True,
-        )
+        try:
+            results = await self.client.query_points(
+                collection_name=collection_name,
+                query=vector,
+                query_filter=filter,
+                limit=limit,
+                with_payload=True,
+            )
+        except Exception as exc:
+            raise QdrantConnectionError("Qdrant search failed.") from exc
 
         response = []
         for point in results.points:
