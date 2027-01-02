@@ -1,3 +1,4 @@
+import os
 from sentence_transformers import SentenceTransformer
 from typing import Sequence
 from exceptions import ModelInitializationError
@@ -9,6 +10,7 @@ class HuggingFaceEncoder:
 
     def download_model(self, model_name: str, download_path: str):
         try:
+            os.makedirs(download_path)
             print("Downloading Model:", model_name)
             self.model = SentenceTransformer(
                 model_name, 

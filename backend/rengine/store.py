@@ -3,7 +3,7 @@ import qdrant_client
 from qdrant_client import models
 from exceptions import QdrantConnectionError
 
-class VectorStore:
+class QdrantVectorStore:
     def __init__(
         self,
         name: str,
