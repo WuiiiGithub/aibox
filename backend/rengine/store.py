@@ -1,7 +1,7 @@
 from urllib.parse import urlparse
 import qdrant_client
 from qdrant_client import models
-from exceptions import QdrantConnectionError
+from .exceptions import QdrantConnectionError
 
 class QdrantVectorStore:
     def __init__(
@@ -30,14 +30,26 @@ class QdrantVectorStore:
         self,
         vector: list[float],
         collection_name: str,
-        filter: models.Filter,
+        filter: models.Filter | None = None,
         limit: int = 5,
-        include_payload: bool = True
+        threshold: float = 0.5
     ):
-        return await self.client.query_points(
+        results = await self.client.query_points(
             collection_name=collection_name,
             query=vector,
             query_filter=filter,
             limit=limit,
-            with_payload=include_payload
+            with_payload=True,
         )
+
+        response = []
+        for point in results.points:
+            if point.score >= threshold:
+                payload = point.payload or {}
+                response.append({
+                    "content": payload.get("content"),
+                    "metadata": payload.get("metadata"),
+                    "score": point.score
+                })
+
+        return response

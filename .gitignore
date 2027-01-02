@@ -1,9 +1,13 @@
 .venv/
+.vscode
 *__pycache__
 credentials.json
+/backend/models/
+/backend/storage/
 
 node_modules/
 .expo/
 dist/
 web-build/
 expo-env.d.ts
+learning/
