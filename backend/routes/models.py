@@ -21,17 +21,27 @@ searcher = create_agent(
     system_prompt="Search for good enough responses to provide it to the query"
 )
 
-async def retriever(query: str):
+async def _streamer(query: str):
     try:
-        async for chunk in searcher.stream(query):
-            text = chunk.text if isinstance(chunk.text, str) else str(chunk.content)
-            yield json.dumps({"content": text, "refs": []})
+        content = searcher.astream({
+            "messages": [
+                {
+                    "role": "user",
+                    "content": query
+                }
+            ]
+        })
+        async for chunk in content:
+            msgs = (chunk.get("model") or {}).get("messages") or []
+            text = msgs[-1].content if msgs else ""
+            if isinstance(text, str) and text:
+                yield json.dumps({"content": text, "refs": []}) + "\n"
     except Exception as exc:
-        yield json.dumps({"error": exc}) 
+        yield json.dumps({"error": str(exc)}) + "\n"
 
 @router.get("/stream")
 async def retriever(query: str):
     return StreamingResponse(
-        retriever(query),
+        _streamer(query),
         media_type="application/json"
     )

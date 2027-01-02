@@ -1,8 +1,7 @@
-"""AI-generated tests for the LangChain-facing RAG tool.
+"""AI-generated test for the LangChain-facing RAG search tool.
 
-They verify that ``search_db`` forwards its query and reference count to the
-retriever. A lightweight decorator stub keeps these tests independent of the
-LangChain runtime and prevents model or network access.
+It verifies search delegation. A lightweight LangChain decorator stub avoids
+loading model integrations.
 """
 
 import sys
